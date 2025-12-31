@@ -1,0 +1,58 @@
+.checkout-card {
+  border: none;
+  border-radius: 14px;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.12);
+}
+
+.checkout-card .card-header {
+  background: #1f2a36;
+  color: white;
+  border-radius: 14px 14px 0 0;
+}
+
+.cart-item {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  padding: 14px 0;
+  border-bottom: 1px solid #eee;
+}
+
+.qty-input {
+  max-width: 80px;
+  margin-top: 6px;
+}
+
+/* ===== Stepper ===== */
+.checkout-steps {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 30px;
+}
+
+.step {
+  text-align: center;
+  flex: 1;
+  position: relative;
+}
+
+.step span {
+  display: inline-block;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: #dee2e6;
+  line-height: 34px;
+  font-weight: bold;
+}
+
+.step.active span {
+  background: #1abc9c;
+  color: white;
+}
+
+.step small {
+  display: block;
+  margin-top: 6px;
+  font-size: 12px;
+}

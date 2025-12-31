@@ -1,0 +1,238 @@
+/* General reset for margin and padding */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Container for the product list */
+.products-container {
+  padding: 20px;
+  max-width: 1200px;
+  margin: 0 auto;  /* Center the container */
+  overflow: hidden; /* Prevent overflow */
+}
+
+/* Header for products */
+h1 {
+  text-align: center;
+  margin-bottom: 20px;
+  font-family: 'Poppins', sans-serif;
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: #333;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  position: relative;
+}
+
+h1::after {
+  content: '';
+  position: absolute;
+  width: 50%;
+  height: 2px;
+  background-color: #1abc9c;
+  bottom: -10px;
+  left: 25%;
+  transition: all 0.3s ease;
+}
+
+h1:hover::after {
+  width: 100%;
+  left: 0;
+}
+
+/* Grid layout for the products */
+.products-list {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr); /* 4 columns by default */
+  gap: 20px;
+  margin-top: 20px;
+  padding: 0 15px; /* Add horizontal padding */
+  justify-items: center;  /* Center items horizontally */
+}
+
+/* Ensure products adjust on medium screens */
+@media (max-width: 1200px) {
+  .products-list {
+      grid-template-columns: repeat(3, 1fr); /* 3 columns on medium screens */
+  }
+}
+
+/* Adjust for small screens */
+@media (max-width: 900px) {
+  .products-list {
+      grid-template-columns: repeat(2, 1fr); /* 2 columns on smaller screens */
+  }
+}
+
+/* Adjust for mobile screens */
+@media (max-width: 600px) {
+  .products-list {
+      grid-template-columns: 1fr; /* 1 column on small screens */
+  }
+}
+
+/* Product Card Styles */
+.product-card {
+  width: 100%; /* Full width of the available space */
+  background-color: #fff;
+  border-radius: 10px;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+  transition: transform 0.3s ease-in-out;
+  cursor: pointer;
+  position: relative;
+  padding: 10px;
+  border: 1px solid #eaeaea;  /* Add a light border */
+}
+
+.product-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+}
+
+/* Image styles */
+.product-image {
+  position: relative;
+  width: 100%;
+}
+
+.product-image img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  transition: opacity 0.3s ease;
+}
+
+/* Product Details */
+.product-details {
+  padding: 15px;
+}
+
+.product-details h3 {
+  margin: 0;
+  font-size: 18px;
+  color: #333;
+  font-family: 'Roboto', sans-serif;
+}
+
+.product-details .price {
+  margin-top: 5px;
+  font-size: 16px;
+  color: #28a745;
+  font-weight: bold;
+}
+
+/* Cart icon */
+.cart-icon {
+  position: absolute;
+  bottom: 15px;
+  right: 15px;
+  background-color: #28a745;
+  color: #fff;
+  padding: 10px;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.cart-icon:hover {
+  background-color: #218838;
+}
+
+/* Hover Description on Image */
+.product-image {
+  position: relative;
+}
+
+.product-description {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.7);  /* Transparent dark overlay */
+  color: #fff;
+  padding: 20px;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s ease, visibility 0.3s ease;
+  transform: scale(0.9);  /* Initially scaled down */
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+.product-card:hover .product-image .product-description {
+  opacity: 1;
+  visibility: visible;
+  transform: scale(1);  /* Scale up when hovered */
+}
+
+.product-description h3 {
+  font-size: 20px;
+  margin-bottom: 10px;
+}
+
+.product-description p {
+  font-size: 14px;
+}
+
+/* Add responsiveness for description size */
+@media (max-width: 600px) {
+  .product-description h3 {
+      font-size: 18px;
+  }
+
+  .product-description p {
+      font-size: 12px;
+  }
+}
+
+/* Style for the cart icon */
+.cart-icon {
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+/* Cart icon animation when item is added */
+.cart-icon.added {
+  transform: scale(1.2);
+  color: #ff6347; /* Optional: change color when added */
+}
+
+/* Optional: Show text when added to cart */
+.added-to-cart-text {
+  color: green;
+  font-size: 14px;
+  font-weight: bold;
+  margin-top: 5px;
+}
+
+/* Style for cart count in the navbar */
+.cart-count {
+  position: relative;
+  display: inline-block;
+  font-size: 16px;
+  font-weight: bold;
+}
+
+.cart-count-active {
+  color: red;  /* Cart count highlight color */
+  font-size: 18px;
+  font-weight: bold;
+  transform: scale(1.1);
+  animation: cart-count-bounce 0.3s ease-in-out infinite;
+}
+
+@keyframes cart-count-bounce {
+  0%, 100% {
+      transform: scale(1);
+  }
+  50% {
+      transform: scale(1.2);
+  }
+}

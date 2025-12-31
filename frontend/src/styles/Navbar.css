@@ -1,0 +1,246 @@
+/* ===== Root Navbar ===== */
+.navbar {
+  background: linear-gradient(135deg, #1f2a36, #18222c);
+  color: #ffffff;
+  padding: 14px 32px;
+  position: sticky;
+  top: 0;
+  width: 100%;
+  z-index: 1000;
+  display: flex;
+  justify-content: center;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+  font-family: "Inter", sans-serif;
+}
+
+/* ===== Container ===== */
+.navbar-container {
+  max-width: 1200px;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: relative;
+}
+
+/* ===== Logo ===== */
+.navbar-logo {
+  font-size: 26px;
+  font-weight: 700;
+  color: #1abc9c;
+  text-decoration: none;
+  letter-spacing: 0.5px;
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  transition: transform 0.3s ease, color 0.3s ease;
+}
+
+.navbar-logo:hover {
+  transform: translateX(-50%) scale(1.05);
+  color: #20e0b2;
+}
+
+/* ===== Left Navigation ===== */
+.navbar-links {
+  list-style: none;
+  display: flex;
+  gap: 28px;
+  padding: 0;
+  margin: 0;
+}
+
+.navbar-links li a {
+  color: #ecf0f1;
+  text-decoration: none;
+  font-size: 15px;
+  font-weight: 500;
+  position: relative;
+  padding-bottom: 4px;
+  transition: color 0.3s ease;
+}
+
+.navbar-links li a::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  height: 2px;
+  width: 0;
+  background-color: #1abc9c;
+  transition: width 0.3s ease;
+}
+
+.navbar-links li a:hover {
+  color: #1abc9c;
+}
+
+.navbar-links li a:hover::after {
+  width: 100%;
+}
+
+/* ===== Right Side ===== */
+.navbar-right {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+}
+
+/* ===== Cart ===== */
+.cart-container {
+  position: relative;
+  font-size: 20px;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+.cart-container:hover {
+  transform: scale(1.1);
+}
+
+.cart-count {
+  position: absolute;
+  top: -6px;
+  right: -10px;
+  background: #e74c3c;
+  color: #fff;
+  border-radius: 50%;
+  padding: 2px 6px;
+  font-size: 11px;
+  font-weight: bold;
+}
+
+/* ===== Account ===== */
+.account-container {
+  position: relative;
+}
+
+.account-icon {
+  font-size: 22px;
+  cursor: pointer;
+  transition: color 0.3s ease, transform 0.2s ease;
+}
+
+.account-icon:hover {
+  color: #1abc9c;
+  transform: scale(1.1);
+}
+
+/* ===== Dropdown ===== */
+.account-dropdown {
+  position: absolute;
+  right: 0;
+  top: 40px;
+  background: #243342;
+  border-radius: 8px;
+  padding: 12px;
+  min-width: 160px;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
+  animation: fadeDown 0.25s ease;
+}
+
+.account-dropdown span {
+  font-size: 13px;
+  color: #bdc3c7;
+  margin-bottom: 6px;
+}
+
+.account-dropdown a,
+.account-dropdown button {
+  color: #ecf0f1;
+  text-decoration: none;
+  background: none;
+  border: none;
+  font-size: 14px;
+  padding: 6px 0;
+  cursor: pointer;
+  text-align: left;
+  transition: color 0.25s ease, padding-left 0.25s ease;
+}
+
+.account-dropdown a:hover,
+.account-dropdown button:hover {
+  color: #1abc9c;
+  padding-left: 6px;
+}
+
+/* ===== Mobile Menu Toggle ===== */
+.navbar-menu-toggle {
+  display: none;
+  font-size: 26px;
+  background: none;
+  border: none;
+  color: white;
+  cursor: pointer;
+}
+
+/* ===== Mobile Menu ===== */
+.navbar-mobile-menu {
+  position: absolute;
+  top: 64px;
+  left: 0;
+  width: 100%;
+  background: #243342;
+  display: flex;
+  flex-direction: column;
+  padding: 16px 0;
+  animation: slideDown 0.3s ease;
+}
+
+.navbar-mobile-menu a,
+.navbar-mobile-menu button,
+.navbar-mobile-menu span {
+  padding: 12px 24px;
+  color: #ecf0f1;
+  text-decoration: none;
+  background: none;
+  border: none;
+  font-size: 15px;
+  text-align: left;
+}
+
+.navbar-mobile-menu a:hover,
+.navbar-mobile-menu button:hover {
+  background: rgba(26, 188, 156, 0.15);
+  color: #1abc9c;
+}
+
+/* ===== Animations ===== */
+@keyframes fadeDown {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 768px) {
+  .navbar-links {
+    display: none;
+  }
+
+  .navbar-menu-toggle {
+    display: block;
+  }
+
+  .navbar-logo {
+    font-size: 22px;
+  }
+}

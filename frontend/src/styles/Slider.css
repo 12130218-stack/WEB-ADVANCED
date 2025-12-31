@@ -1,0 +1,67 @@
+/* Full Page Slider */
+.slider-container {
+  position: relative;
+  width: 100%;
+  height: 100vh; /* Default full screen height */
+  overflow: hidden;
+  margin-top: 0;
+}
+
+/* Swiper Wrapper */
+.mySwiper {
+  width: 100%;
+  height: 100%;
+}
+
+/* Responsive Image */
+.slider-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* Default: Cover full screen */
+}
+
+/* Adjust Image Behavior for Tablets */
+@media (max-width: 1024px) {
+  .slider-container {
+    height: 75vh; /* Adjust height for tablets */
+  }
+  .slider-image {
+    object-fit: contain; /* Prevent cropping on tablets */
+  }
+}
+
+/* Adjust for iPads & Larger Tablets */
+@media (max-width: 900px) {
+  .slider-container {
+    height: 70vh; /* Ensures image fits well on iPads */
+  }
+}
+
+/* Adjust for Mobile Screens */
+@media (max-width: 768px) {
+  .slider-container {
+    height: 60vh; /* Adjust height for mobile */
+    margin-top: -10px;
+  }
+  .slider-image {
+    object-fit: contain; /* Keeps full image visible */
+  }
+}
+
+/* Extra Small Screens */
+@media (max-width: 480px) {
+  .slider-container {
+    height: 30vh;
+    margin-top: -50px;
+  }
+  .slider-image {
+    object-fit: contain;
+  }
+}
+
+/* Hide navigation buttons */
+.swiper-button-prev,
+.swiper-button-next,
+.swiper-pagination {
+  display: none !important;
+}
